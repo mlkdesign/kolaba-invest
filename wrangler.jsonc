@@ -1,0 +1,15 @@
+// kolaba-landing — the investor presentation on kolaba.app (Cloudflare Worker, static assets only).
+// Build with the site root as base, then deploy:  npm run build:cloudflare && npx wrangler deploy
+{
+  "name": "kolaba-landing",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "kolaba.app", "custom_domain": true },
+    { "pattern": "www.kolaba.app", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
