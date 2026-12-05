@@ -14,7 +14,8 @@
       // Pick the layout mode before first paint to avoid a layout flash.
       (function () {
         var mq = '(min-width: 1024px) and (min-height: 520px)';
-        document.documentElement.classList.add(window.matchMedia(mq).matches ? 'is-deck' : 'is-flow');
+        var investor = ['/invest', '/investors'].includes(location.pathname.replace(/\/+$/, ''));
+        document.documentElement.classList.add(investor && window.matchMedia(mq).matches ? 'is-deck' : 'is-flow');
       })();
     </script>
   </head>

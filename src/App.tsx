@@ -1,12 +1,10 @@
-import { LegalPage, legalPageFor } from './sections/LegalPage';
-import { InvestorProposal } from './pages/InvestorProposal';
-import { applyPageMeta, pageFor } from './pages/routes';
-
-export function App() {
-  const legal = legalPageFor(window.location.pathname);
-  if (legal) return <LegalPage page={legal} />;
-  // Unknown paths fall back to the Investor Proposal, as the site did before routing existed.
-  const page = pageFor(window.location.pathname) ?? 'investors';
-  applyPageMeta(page);
-  return <InvestorProposal />;
+import { lazy, Suspense } from 'react';
+import { Survey, ComingSoon } from './research/Survey';
+const InvestorSite=lazy(()=>import('./InvestorSite'));
+export function App(){
+ const path=location.pathname.replace(/\/+$/,'')||'/';
+ if(path==='/review')return <Survey/>;
+ if(['/invest','/investors','/privacy','/confidentiality','/terms'].includes(path))return <Suspense fallback={<main className="research-page" style={{padding:32}} role="status">Loading…</main>}><InvestorSite/></Suspense>;
+ document.title='KOLABA — Coming soon';
+ return <ComingSoon/>;
 }

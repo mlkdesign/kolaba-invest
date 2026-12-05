@@ -26,7 +26,7 @@ export const INVESTORS_PATH = `${BASE_PATH}investors`;
 export function pageFor(pathname: string): PageId | null {
   const rel = pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : pathname.replace(/^\//, '');
   const path = rel.replace(/\/+$/, '');
-  if (path === '' || path === 'index.html' || path === 'investors') return 'investors';
+  if (path === '' || path === 'index.html' || path === 'investors' || path === 'invest') return 'investors';
   return null;
 }
 
